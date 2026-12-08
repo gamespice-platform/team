@@ -4,12 +4,28 @@ The side a player is on, held for the whole session, in one place every other ad
 
 GameSpice addon, MIT, built with Claude Code. Headless tests: `examples/team_selftest.tscn` and `examples/team_spectate_selftest.tscn`. Sides in every game of [Zee's Games](https://zeesgames.com) come from here, on live servers built from GameSpice addons. Bug reports go to the [issue tracker](https://github.com/gamespice-platform/team/issues).
 
-## Install
+## What it does
+
+| Feature | State |
+| --- | --- |
+| The side a player is on, held for the whole session | Works |
+| Autobalance as static functions over counts, with an explanation (`GSTeamBalance`) | Works |
+| Move policies: `newest`, `lowest_score`, `random`, `oldest` | Works |
+| Spectating by side: `spectators_see_everybody`, `dead_see_enemies`, `open_after_round`, `fall_back_when_team_gone` | Works |
+| Role rotation for one special side: `RANDOM`, `QUEUE`, `SWAP` (`GSTeamRotation`) | Works |
+| Integration with GameSpice Match | Works |
+
+## Install / Getting started
 
 1. Get [Godot 4.7](https://godotengine.org/download).
 2. Either use [GameSpice Bootstrap](https://github.com/gamespice-platform/bootstrap), which clones every project and links the addons, or copy `addons/gs_team/` and [GameSpice Core](https://github.com/gamespice-platform/core)'s `addons/gs_core/` into your project and enable both in *Project > Project Settings > Plugins*.
 
 GameSpice Core is the only dependency.
+
+```bash
+git clone https://github.com/gamespice-platform/team
+cp -r team/addons/gs_team your-project/addons/   # then enable the plugin; copy gs_core too
+```
 
 ## Use
 
@@ -114,6 +130,11 @@ The minimum and maximum in `count_for` are arguments you choose.
 ## Testing
 
 Import the project once, then run the self-test scene in `examples/` headless with Godot.
+
+## Documentation
+
+- [`docs/design.md`](docs/design.md): Design.
+- [`docs/history.md`](docs/history.md): History.
 
 ## Used by
 
