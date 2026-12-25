@@ -47,6 +47,7 @@ func _test_block() -> void:
 	var host := FakeHost.new()
 	var session_one := _block_commands(rules, host, made)
 	_block_client_and_modes(rules, host, session_one)
+	_block_reset_under_default_limit()
 
 
 func _block_cvars(rules: GSTeamBlockRules) -> Dictionary:
@@ -125,6 +126,21 @@ func _block_client_and_modes(rules: GSTeamBlockRules, host: FakeHost, session_on
 	rules.config.scope = 1
 	_check(rules.request(1, [0], 0).ok and not rules.blocks(1, 2) and not rules.blocks(2, 1), "team scope: one member's request covers the team")
 	_check(rules.blocks(1, 3) == rules.blocks(3, 1), "and the answer is symmetric")
+
+
+func _block_reset_under_default_limit() -> void:
+	var rules := GSTeamBlockRules.new()
+	var host := FakeHost.new()
+	var _installed := GSTeamBlockCommands.new(rules).install(host)
+	var session := FakeSession.new()
+	session.userid = 1
+	var ctx := FakeCtx.new()
+	ctx.session = session
+	host.handlers["block"].call(ctx)
+	ctx.args = PackedStringArray(["reset"])
+	host.handlers["block"].call(ctx)
+	_check(rules.requested(1, GSTeamBlockRules.Relation.TEAM) == -1,
+		"!block reset works for a player limited to teammates")
 
 
 func _test_rotation() -> void:

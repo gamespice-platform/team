@@ -72,9 +72,9 @@ func _run(ctx: Object, want: int) -> void:
 		_:
 			ctx.call("reply", "Usage: [team|enemy|all|reset]")
 			return
-	# A plain "all" from a player the server limits to teammates means the teammates.
+	# A plain "all" or "reset" from a player the server limits to teammates means the teammates.
 	var admin := _is_admin(ctx)
-	if word in ["", "all"] and not admin:
+	if word in ["", "all", "reset", "default"] and not admin:
 		var allowed: Array = []
 		for rel: Variant in relations:
 			if (rules.config.command_relations & (1 << int(rel))) != 0:

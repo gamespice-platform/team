@@ -12,7 +12,7 @@ extends "team_selftest_base.gd"
 ## [/codeblock]
 
 const SECTIONS := 11
-const CHECKS := 219
+const CHECKS := 220
 
 const RATE := 64
 

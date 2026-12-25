@@ -36,7 +36,7 @@ GameSpice Objective wants to know which side attacks, GameSpice Spawn wants a si
 
 `bind_match(manager)` requires an `assign(key, index)` method. Duck-typed because gs-team must not depend on gs-match (a lobby, a timer server and a sandbox all want sides and none wants a match loop); one-directional because two systems both deciding somebody's side is the bug this addon removes.
 
-`_push_to_match` translates a side to GameSpice Match's own team **id** by position among the *playing* ids (stable, because the set is ordered and built once), read off the manager's `teams` list. GameSpice Match's `GSTeam.standard_pair()` is ids `1` and `2` and its spectator team is `31`; passing GameSpice Team's index straight through would assign everybody to `0` and `1`, of which only one exists, and half the server would be on a side GameSpice Match refuses to spawn. A move to a non-playing side is not pushed: GameSpice Match has no index for "watching".
+`_push_to_match` translates a side to GameSpice Match's own team **id** by position among the *playing* ids (stable, because the set is ordered and built once), read off the manager's `teams` list. GameSpice Match's `GSTeam.standard_pair()` is ids `1` and `2` and its spectator team is `31`; passing GameSpice Team's index straight through would assign everybody to `0` and `1`, of which only one exists, and half the server would be on a side GameSpice Match refuses to spawn. A move to a non-playing side is not pushed, so the match record keeps the last playing side. GameSpice Match could hold it (spectator team `31`); whether to push it is an open owner decision.
 
 ## The spectate bridge: an index, not a cast
 
