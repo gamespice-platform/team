@@ -208,8 +208,18 @@ func request(key: Variant, choice: String) -> GSResult:
 			return GSResult.fail(GSError.CODE_STATE, why)
 		res = join_fn.call(key, team_id, value("mp_teamswitch_kill") != 0.0) if join_fn.is_valid() else GSResult.fail(GSError.CODE_UNSUPPORTED, "This mode cannot switch.")
 	if res.ok:
-		_last_switch[key] = _now()
+		_stamp_switch(key)
 	return res
+
+
+## Stamps [param key]'s cooldown and drops the ones that have run out, so players who left do not pile up for the life of the server.
+func _stamp_switch(key: Variant) -> void:
+	var now := _now()
+	var horizon := now - value("mp_teamswitch_cooldown")
+	for old: Variant in _last_switch.keys():
+		if float(_last_switch[old]) <= horizon:
+			_last_switch.erase(old)
+	_last_switch[key] = now
 
 
 func _smallest_open(key: Variant, rows: Array, state: Dictionary) -> int:

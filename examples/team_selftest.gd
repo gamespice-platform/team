@@ -12,7 +12,7 @@ extends "team_selftest_base.gd"
 ## [/codeblock]
 
 const SECTIONS := 11
-const CHECKS := 218
+const CHECKS := 219
 
 const RATE := 64
 
@@ -722,4 +722,7 @@ func _test_menu_server() -> void:
 	now[0] += 6.0
 	_check(not server.request(7, "play").ok, "play while playing is refused")
 	_check(server.request(7, "spectate").ok, "spectate works in a free-for-all")
+	now[0] += 6.0
+	state["spectating"] = false
+	_check(server.request(8, "spectate").ok and server._last_switch.keys() == [8], "a cooldown that has run out is forgotten, so leavers do not pile up")
 	_check(server.value("mp_teamswitch_cooldown") == 5.0 and server.value("mp_teamswitch_imbalance") == 1.0, "the cvars have their defaults before any is bound")
