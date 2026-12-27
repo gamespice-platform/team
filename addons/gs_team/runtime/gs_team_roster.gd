@@ -64,6 +64,9 @@ var match_tick_fn: Callable = Callable()
 ## Seed for the random victim rule. Fixed so two machines choose the same person.
 var seed_value: int = 0x7EA
 
+## Counts every change of who is here or of a side. A reader that keeps an answer about the roster compares it.
+var revision: int = 0
+
 var _team_of: Dictionary = {}
 var _last_switch: Dictionary = {}
 var _order: PackedStringArray = PackedStringArray()
@@ -130,6 +133,7 @@ func add(key: String, tick: int = 0) -> GSResult:
 
 	_team_of[key] = team
 	_order.append(key)
+	revision += 1
 
 	GSLog.debug(CHANNEL, "added", {"key": key, "team": String(team)})
 	team_changed.emit(key, &"", team, &"joined")
@@ -151,6 +155,7 @@ func remove(key: String) -> GSResult:
 	var index := _order.find(key)
 	if index >= 0:
 		_order.remove_at(index)
+	revision += 1
 
 	team_changed.emit(key, was, &"", &"left")
 	return GSResult.success(null)
@@ -290,6 +295,7 @@ func force_team(key: String, to: StringName, reason: StringName = &"forced") -> 
 		if from == to:
 			return GSResult.success(to)
 		_team_of[key] = to
+	revision += 1
 
 	GSLog.info(CHANNEL, "team changed", {
 		"key": key, "from": String(from), "to": String(to), "reason": String(reason)
@@ -545,6 +551,7 @@ func apply_wire(payload: Dictionary) -> GSResult:
 		if (rows as Dictionary).has(k):
 			_team_of[k] = StringName(str((rows as Dictionary)[k]))
 			_order.append(k)
+	revision += 1
 
 	return GSResult.success(_team_of.size())
 
@@ -553,6 +560,7 @@ func clear() -> void:
 	_team_of.clear()
 	_last_switch.clear()
 	_order = PackedStringArray()
+	revision += 1
 
 
 # --- Reporting --------------------------------------------------------------

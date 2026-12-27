@@ -73,6 +73,12 @@ var round_live_fn: Callable = Callable()
 
 var _playing_ids: Array[StringName] = []
 
+## The last [method _participants], and what it was made from: the roster, its revision and the rule.
+var _watched := PackedStringArray()
+var _watched_of: GSTeamRoster = null
+var _watched_at: int = -1
+var _watched_all: bool = false
+
 
 func _ready() -> void:
 	if rules == null:
@@ -135,6 +141,7 @@ func setup() -> GSResult:
 	# renumber the sides underneath GameSpice Spectate — which would silently invert who may
 	# watch whom.
 	_playing_ids = teams.teams.playing_ids()
+	_watched_of = null
 
 	spectators.set("participants_fn", Callable(self, "_participants"))
 	spectators.set("team_fn", Callable(self, "_team_index"))
@@ -444,9 +451,12 @@ func describe() -> String:
 
 # --- The callables GameSpice Spectate is given ------------------------------------
 
+# hot-script: a compare a tick; the walk runs only after somebody joined, left or changed sides
 func _participants() -> PackedStringArray:
 	if teams == null:
 		return PackedStringArray()
+	if _watched_of == teams and _watched_at == teams.revision and _watched_all == rules.watch_non_playing:
+		return _watched
 
 	var out := PackedStringArray()
 
@@ -455,6 +465,10 @@ func _participants() -> PackedStringArray:
 			out.append(key)
 
 	out.sort()
+	_watched = out
+	_watched_of = teams
+	_watched_at = teams.revision
+	_watched_all = rules.watch_non_playing
 	return out
 
 
