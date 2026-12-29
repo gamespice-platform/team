@@ -4,6 +4,14 @@ The side a player is on, held for the whole session, in one place every other ad
 
 GameSpice addon, MIT, built with Claude Code. Headless tests: `examples/team_selftest.tscn` and `examples/team_spectate_selftest.tscn`. Sides in every game of [Zee's Games](https://zeesgames.com) come from here, on live servers built from GameSpice addons. Bug reports go to the [issue tracker](https://github.com/gamespice-platform/team/issues).
 
+## In game
+
+Sides on the scoreboard in [Deathrun](https://github.com/zees-games/game-deathrun) and [Hide and Seek](https://github.com/zees-games/game-hide-n-seek).
+
+| Runners and activators | Hiders and seekers |
+| --- | --- |
+| ![Runners and activators](https://raw.githubusercontent.com/zees-games/game-deathrun/main/docs/screenshots/scoreboard.png) | ![Hiders and seekers](https://raw.githubusercontent.com/zees-games/game-hide-n-seek/main/docs/screenshots/board.png) |
+
 ## What it does
 
 | Feature | State |
