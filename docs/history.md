@@ -1,3 +1,5 @@
+<p align="right"><a href="../README.md">← Back to README</a></p>
+
 # History
 
 Decisions and bugs worth keeping. The rules they left are in [design.md](design.md).
