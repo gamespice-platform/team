@@ -10,14 +10,10 @@ addons/gs_team/core/gs_team_balance.gd::spread::untyped_array	1
 addons/gs_team/core/gs_team_balance.gd::would_unbalance::untyped_array	1
 addons/gs_team/core/gs_team_block_rules.gd::<members>::untyped_array	2
 addons/gs_team/core/gs_team_block_rules.gd::_digit::string_build	1
-addons/gs_team/core/gs_team_block_rules.gd::_holder::string_build	2
 addons/gs_team/core/gs_team_block_rules.gd::_publish::dynamic_call	2
-addons/gs_team/core/gs_team_block_rules.gd::_side::dynamic_call	1
-addons/gs_team/core/gs_team_block_rules.gd::_side::string_build	1
 addons/gs_team/core/gs_team_block_rules.gd::apply_state_string::alloc	2
 addons/gs_team/core/gs_team_block_rules.gd::bind_cvars::untyped_array	2
 addons/gs_team/core/gs_team_block_rules.gd::describe::untyped_array	1
-addons/gs_team/core/gs_team_block_rules.gd::relation::alloc	1
 addons/gs_team/core/gs_team_block_rules.gd::request::alloc	2
 addons/gs_team/core/gs_team_block_rules.gd::request::untyped_array	2
 addons/gs_team/core/gs_team_block_rules.gd::state_string::string_build	1
@@ -73,9 +69,6 @@ addons/gs_team/runtime/gs_team_roster.gd::remove::string_build	1
 addons/gs_team/runtime/gs_team_roster.gd::request_switch::string_build	1
 addons/gs_team/runtime/gs_team_roster.gd::to_wire::alloc	2
 addons/gs_team/runtime/gs_team_roster.gd::to_wire::untyped_array	2
-addons/gs_team/runtime/gs_team_spectate.gd::_alive::dynamic_call	1
-addons/gs_team/runtime/gs_team_spectate.gd::_pose::dynamic_call	1
-addons/gs_team/runtime/gs_team_spectate.gd::_round_live::dynamic_call	1
 addons/gs_team/runtime/gs_team_spectate.gd::advance::dynamic_call	1
 addons/gs_team/runtime/gs_team_spectate.gd::begin::dynamic_call	2
 addons/gs_team/runtime/gs_team_spectate.gd::begin::string_build	2

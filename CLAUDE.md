@@ -4,7 +4,7 @@ Sides that outlive the match: team definitions and presets, a session-long roste
 
 Read the family [CLAUDE.md](../../CLAUDE.md) first; this file is only what is specific to teams.
 
-**The distributable is `addons/gs_team/`.** It requires [GameSpice Core](../gs-core) and nothing else. gs-match, gs-spectate and gs-player are optional and duck-typed; gs-spectate is linked only for the spectate suite (`addons/gs_spectate`, gitignored).
+**The distributable is `addons/gs_team/`.** It requires [GameSpice Core](../gs-core) and the gs-sim library (`GSSimTeamBlockRules` and `GSSimTeamSpectate` are the native bases of the block rules and the spectate bridge). gs-match, gs-spectate and gs-player are optional and duck-typed; gs-spectate is linked only for the spectate suite (`addons/gs_spectate`, gitignored).
 
 ## Read before
 

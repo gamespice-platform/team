@@ -1,5 +1,5 @@
 class_name GSTeamSpectate
-extends Node
+extends GSSimTeamSpectate
 
 ## Spectating, with sides. The bridge between GameSpice Team and GameSpice Spectate.
 ##
@@ -73,12 +73,6 @@ var round_live_fn: Callable = Callable()
 
 var _playing_ids: Array[StringName] = []
 
-## The last [method _participants], and what it was made from: the roster, its revision and the rule.
-var _watched := PackedStringArray()
-var _watched_of: GSTeamRoster = null
-var _watched_at: int = -1
-var _watched_all: bool = false
-
 
 func _ready() -> void:
 	if rules == null:
@@ -141,7 +135,7 @@ func setup() -> GSResult:
 	# renumber the sides underneath GameSpice Spectate — which would silently invert who may
 	# watch whom.
 	_playing_ids = teams.teams.playing_ids()
-	_watched_of = null
+	_forget_watched()
 
 	spectators.set("participants_fn", Callable(self, "_participants"))
 	spectators.set("team_fn", Callable(self, "_team_index"))
@@ -182,17 +176,10 @@ func _make_spectator_manager() -> Node:
 
 
 # --- The bridge -------------------------------------------------------------
-
-## GameSpice Spectate's integer for a named side. Zero for "no side".
-##
-## One-based over the [i]playing[/i] sides, so spectators and the unassigned holding pen
-## both come out as zero — which is exactly what GameSpice Spectate's force-camera rule means
-## by "no team", and is why that rule then does the right thing without being told
-## anything about GameSpice Team.
-func team_index(team_id: StringName) -> int:
-	var index := _playing_ids.find(team_id)
-	return index + 1 if index >= 0 else 0
-
+#
+# Native, on the base: `team_index` and the callables GameSpice Spectate is given (`_participants`, `_team_index`,
+# `_alive`, `_pose`, `_may_watch`). `team_index` is one-based over the playing sides, so spectators and the unassigned
+# holding pen both come out as zero, which is what GameSpice Spectate's force-camera rule means by "no team".
 
 ## The named side for one of GameSpice Spectate's integers.
 func team_of_index(index: int) -> StringName:
@@ -447,100 +434,3 @@ func describe_lines() -> PackedStringArray:
 
 func describe() -> String:
 	return "GSTeamSpectate(%d viewers)" % viewers().size()
-
-
-# --- The callables GameSpice Spectate is given ------------------------------------
-
-# hot-script: a compare a tick; the walk runs only after somebody joined, left or changed sides
-func _participants() -> PackedStringArray:
-	if teams == null:
-		return PackedStringArray()
-	if _watched_of == teams and _watched_at == teams.revision and _watched_all == rules.watch_non_playing:
-		return _watched
-
-	var out := PackedStringArray()
-
-	for key in teams.keys():
-		if rules.watch_non_playing or teams.teams.is_playing(teams.team_of(key)):
-			out.append(key)
-
-	out.sort()
-	_watched = out
-	_watched_of = teams
-	_watched_at = teams.revision
-	_watched_all = rules.watch_non_playing
-	return out
-
-
-func _team_index(key: String) -> int:
-	return team_index(teams.team_of(key)) if teams != null else 0
-
-
-func _alive(key: String) -> bool:
-	return bool(alive_fn.call(key)) if alive_fn.is_valid() else false
-
-
-func _pose(key: String) -> Transform3D:
-	if not pose_fn.is_valid():
-		return Transform3D.IDENTITY
-
-	var t: Variant = pose_fn.call(key)
-	return t as Transform3D if t is Transform3D else Transform3D.IDENTITY
-
-
-## The side policy, handed to GameSpice Spectate as its extra filter.
-##
-## [b]An extra filter and not a replacement.[/b] GameSpice Spectate applies its own
-## force-camera rule first and this runs afterwards, so a server that has set
-## [code]mp_forcecamera 2[/code] still forbids everything regardless of what is written
-## here — which is the correct precedence: the operator's setting is not something an
-## addon on top gets to relax.
-func _may_watch(viewer: String, target: String) -> bool:
-	if teams == null:
-		return true
-
-	var mine := teams.team_of(viewer)
-	var theirs := teams.team_of(target)
-
-	if not rules.watch_non_playing and not teams.teams.is_playing(theirs):
-		return false
-
-	if mine == theirs:
-		return true
-
-	# From here on, the viewer is looking at a side that is not their own.
-	if rules.open_after_round and not _round_live():
-		return true
-
-	if mine == rules.spectator_team:
-		return rules.spectators_see_everybody
-
-	if mine == &"" or not teams.teams.is_playing(mine):
-		return rules.unassigned_may_watch
-
-	if _alive(viewer):
-		# A living player watching anybody is a replay or a demo, and GameSpice Spectate's
-		# own allow_while_alive already decided whether that is permitted at all.
-		return true
-
-	if rules.dead_see_enemies:
-		return true
-
-	if rules.fall_back_when_team_gone and _own_side_empty(mine):
-		# Nobody left on your side to watch. The alternative is a camera with nothing
-		# to point at, which the player reads as the game having frozen.
-		return true
-
-	return false
-
-
-func _own_side_empty(team_id: StringName) -> bool:
-	for key in teams.members(team_id):
-		if _alive(key):
-			return false
-
-	return true
-
-
-func _round_live() -> bool:
-	return bool(round_live_fn.call()) if round_live_fn.is_valid() else true
