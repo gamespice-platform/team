@@ -71,6 +71,10 @@ var pose_fn: Callable = Callable()
 ## end-of-round relaxation never applies and nobody sees more than they should.
 var round_live_fn: Callable = Callable()
 
+## False in a game that has no rounds, so nothing is asked: the end-of-round
+## relaxation is always on.
+var round_live: bool = true
+
 var _playing_ids: Array[StringName] = []
 
 
