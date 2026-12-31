@@ -2,6 +2,8 @@
 
 The side a player is on, held for the whole session, in one place every other addon reads it from. It also holds the spectating policy that sits on top: who may watch which side.
 
+Requires Godot 4.7+.
+
 GameSpice addon, MIT, built with Claude Code. Headless tests: `examples/team_selftest.tscn` and `examples/team_spectate_selftest.tscn`. Sides in every game of [Zee's Games](https://zeesgames.com) come from here, on live servers built from GameSpice addons. Bug reports go to the [issue tracker](https://github.com/gamespice-platform/team/issues).
 
 ## In game
@@ -25,7 +27,7 @@ Sides on the scoreboard in [Deathrun](https://github.com/zees-games/game-deathru
 
 ## Install / Getting started
 
-1. Get [Godot 4.7](https://godotengine.org/download).
+1. Get [Godot 4.7+](https://godotengine.org/download).
 2. Either use [GameSpice Bootstrap](https://github.com/gamespice-platform/bootstrap), which clones every project and links the addons, or copy `addons/gs_team/` and [GameSpice Core](https://github.com/gamespice-platform/core)'s `addons/gs_core/` into your project and enable both in *Project > Project Settings > Plugins*.
 
 GameSpice Core is the only dependency.
