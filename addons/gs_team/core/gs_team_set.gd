@@ -215,6 +215,7 @@ static func free_for_all() -> GSTeamSet:
 
 
 ## Two playing sides with roles: one attacks, one defends.
+# hot-script: rules runs when its definition is built or on an event. Per-tick work here: WRITE IT IN RUST.
 static func attack_defend(
 	attackers: StringName = &"attackers",
 	defenders: StringName = &"defenders"
