@@ -58,6 +58,7 @@ static func count_for(total: int, per_player: float, at_least: int = 1, at_most:
 ## wish (they return only when the round is otherwise short); off, the wish comes first.
 ##
 ## Returns `{"picked": Array[StringName], "why": {key: String}}`, in the order picked.
+# hot-script: rules runs when its definition is built or on an event. Per-tick work here: WRITE IT IN RUST.
 static func pick(
 	keys: Array[StringName],
 	want: int,

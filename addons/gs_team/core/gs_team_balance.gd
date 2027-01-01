@@ -60,6 +60,7 @@ static func spread(counts: Dictionary, order: Array[StringName]) -> int:
 
 
 ## Whether the sides are within [param max_difference] of each other.
+# hot-script: rules runs when its definition is built or on an event. Per-tick work here: WRITE IT IN RUST.
 static func balanced(
 	counts: Dictionary,
 	order: Array[StringName],
@@ -73,6 +74,7 @@ static func balanced(
 ## Asked before a join and before a switch, which is why it takes the prospective side
 ## rather than answering about the current state: refusing after the fact means telling
 ## somebody they have been moved back.
+# hot-script: rules runs when its definition is built or on an event. Per-tick work here: WRITE IT IN RUST.
 static func would_unbalance(
 	counts: Dictionary,
 	order: Array[StringName],
@@ -88,6 +90,7 @@ static func would_unbalance(
 ##
 ## Returns an array of [code]{"from": id, "to": id}[/code] moves, shortest first. Empty
 ## when nothing needs doing, which is the common case and is why this is cheap.
+# hot-script: rules runs when its definition is built or on an event. Per-tick work here: WRITE IT IN RUST.
 static func moves_to_balance(
 	counts: Dictionary,
 	order: Array[StringName],
@@ -135,6 +138,7 @@ static func moves_to_balance(
 ## dictionaries. Returns "" when nobody is eligible, which is the correct answer for a
 ## round where everybody on the oversized side is alive and the policy forbids moving
 ## the living.
+# hot-script: rules runs when its definition is built or on an event. Per-tick work here: WRITE IT IN RUST.
 static func choose_victim(
 	candidates: Array[Dictionary],
 	rule: int,
