@@ -42,7 +42,6 @@ addons/gs_team/core/gs_team_set.gd::free_for_all::hot_gdscript	8
 addons/gs_team/core/gs_team_set.gd::get_team::hot_gdscript	2
 addons/gs_team/core/gs_team_set.gd::has_team::hot_gdscript	2
 addons/gs_team/core/gs_team_set.gd::ids::hot_gdscript	6
-addons/gs_team/core/gs_team_set.gd::is_playing::hot_gdscript	2
 addons/gs_team/core/gs_team_set.gd::palette_colour::hot_gdscript	5
 addons/gs_team/core/gs_team_set.gd::palette_name::hot_gdscript	5
 addons/gs_team/core/gs_team_set.gd::playing_ids::hot_gdscript	4
@@ -81,7 +80,6 @@ addons/gs_team/runtime/gs_team_roster.gd::rebalance::hot_gdscript	26
 addons/gs_team/runtime/gs_team_roster.gd::remove::hot_gdscript	13
 addons/gs_team/runtime/gs_team_roster.gd::request_switch::hot_gdscript	13
 addons/gs_team/runtime/gs_team_roster.gd::spread::hot_gdscript	1
-addons/gs_team/runtime/gs_team_roster.gd::team_of::hot_gdscript	1
 addons/gs_team/runtime/gs_team_roster.gd::to_wire::hot_gdscript	4
 addons/gs_team/runtime/gs_team_spectate.gd::advance::hot_gdscript	2
 addons/gs_team/runtime/gs_team_spectate.gd::begin::hot_gdscript	20
