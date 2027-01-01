@@ -201,6 +201,7 @@ func is_spectating(key: String) -> bool:
 
 
 ## Who they are watching, or "".
+# hot-script: hook asked only for a subclass that overrides it. Per-tick work here: WRITE IT IN RUST.
 func target_of(key: String) -> String:
 	if spectators == null:
 		return ""
