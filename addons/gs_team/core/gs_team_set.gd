@@ -63,12 +63,14 @@ func has_team(team_id: StringName) -> bool:
 	return _by_id.has(team_id)
 
 
+# hot-script: rules runs at load, on an event or for tools. Per-tick work here: WRITE IT IN RUST.
 func get_team(team_id: StringName) -> GSTeamDef:
 	_ensure_built()
 	return _by_id.get(team_id, null)
 
 
 ## Every side that actually plays, in declared order.
+# hot-script: hook asked by gs-sim only where a game overrides it. Per-tick work here: WRITE IT IN RUST.
 func playing_teams() -> Array[GSTeamDef]:
 	var out: Array[GSTeamDef] = []
 
@@ -79,6 +81,7 @@ func playing_teams() -> Array[GSTeamDef]:
 	return out
 
 
+# hot-script: hook asked by gs-sim only where a game overrides it. Per-tick work here: WRITE IT IN RUST.
 func playing_ids() -> Array[StringName]:
 	var out: Array[StringName] = []
 
