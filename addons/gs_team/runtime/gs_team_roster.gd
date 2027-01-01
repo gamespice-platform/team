@@ -162,6 +162,7 @@ func remove(key: String) -> GSResult:
 
 
 ## The side somebody is on, or [code]&""[/code].
+# hot-script: rules runs on an event: spawn and class events. Per-tick work here: WRITE IT IN RUST.
 func team_of(key: String) -> StringName:
 	return _team_of.get(key, &"")
 

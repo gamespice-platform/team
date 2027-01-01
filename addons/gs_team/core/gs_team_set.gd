@@ -99,6 +99,7 @@ func ids() -> Array[StringName]:
 	return out
 
 
+# hot-script: rules runs on an event: join, switch, balance. Per-tick work here: WRITE IT IN RUST.
 func is_playing(team_id: StringName) -> bool:
 	var t := get_team(team_id)
 	return t != null and t.playing
