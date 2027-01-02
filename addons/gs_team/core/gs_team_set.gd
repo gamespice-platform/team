@@ -70,25 +70,16 @@ func get_team(team_id: StringName) -> GSTeamDef:
 
 
 ## Every side that actually plays, in declared order.
-# hot-script: hook asked by gs-sim only where a game overrides it. Per-tick work here: WRITE IT IN RUST.
+# native-twin: GSSimListRules.playing
 func playing_teams() -> Array[GSTeamDef]:
 	var out: Array[GSTeamDef] = []
-
-	for t in teams:
-		if t != null and t.playing:
-			out.append(t)
-
+	out.assign(ClassDB.class_call_static(&"GSSimListRules", &"playing", teams))
 	return out
 
 
-# hot-script: hook asked by gs-sim only where a game overrides it. Per-tick work here: WRITE IT IN RUST.
+# native-twin: GSSimListRules.ids
 func playing_ids() -> Array[StringName]:
-	var out: Array[StringName] = []
-
-	for t in playing_teams():
-		out.append(t.id)
-
-	return out
+	return ClassDB.class_call_static(&"GSSimListRules", &"ids", playing_teams())
 
 
 func ids() -> Array[StringName]:
